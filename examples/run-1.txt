@@ -1,0 +1,22 @@
+# python3 harstorm.py --har examples/fixtures/sample.har
+
+HARStorm  examples/fixtures/sample.har  ·  6 request(s)  ·  1 host(s)
+  stripped headers: authorization, cookie, x-auth-token, x-csrf, x-csrf-token, x-xsrf-token
+
+httpbin.org
+├── GET    /anything/profile       200  STUCK     auth-gap suspect
+├── GET    /anything/orders/42     200  STUCK     auth-gap suspect
+├── DELETE /anything/orders/42     200  STUCK     auth-gap suspect
+├── POST   /anything/comments      200  STUCK     auth-gap suspect
+└── GET    /basic-auth/user/pass   401  safe      auth required
+
+============================================================
+  4 stuck endpoint(s)  ·  copy-paste curls below
+============================================================
+
+  curl -X DELETE https://httpbin.org/anything/orders/42
+  curl -X POST https://httpbin.org/anything/comments -H 'Content-Type: application/json' -d '{"text":"hello"}'
+  curl -X GET https://httpbin.org/anything/orders/42
+  curl -X GET https://httpbin.org/anything/profile
+
+next: paste each curl in a fresh terminal (no cookies) to confirm
